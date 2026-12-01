@@ -134,3 +134,46 @@ SimpleImputer supports these strategies:
     ```
 
     ***Important:*** *Zero is not always a suitable replacement. It can change the meaning and distribution of your data.*
+
+<hr>
+
+#### KNNImputer
+
+- KNN stands for K-Nearest Neighbours.
+- ```KNNImputer``` is a scikit-learn class that replaces missing values by looking at similar samples nearest neighbours, in the dataset.
+- Unlike ```SimpleImputer```, which generally uses a column-level statistic, ```KNNImputer``` user information from similar rows.
+
+Example:
+
+```
+Student        Math        Science
+A              80          85
+B              82          88
+C              81          NaN
+D              40          45
+```
+
+Science mark for student 'C' is missing.
+
+```KNNImputer```:
+- Looks for student with similar available feature values.
+- Finds the nearest neighbour of student 'C'.
+- Uses their Science marks to estimate value.
+
+For example, students 'A' and 'B' are more similar to 'C' and 'D'.
+
+So, the estimated science marks might be ```(85 + 88) / 2 = 86.5```.
+
+The missing value becomes approximately ```86.5```.
+
+Example code:
+
+```
+from sklearn.impute import KNNImputer
+imputer = KNNImputer(n_neighbors=2)
+x_imputed = imputer.fit_transform(x)
+```
+
+Here,
+- ```n_neighbors=2``` means it considers two nearest neighbours
+- ```fit_transform()``` learns the data structure and performs imputation.
