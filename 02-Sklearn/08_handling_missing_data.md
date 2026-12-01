@@ -64,7 +64,7 @@ x_imputed = imputer.fit_transform(x)
 
 here:
 
-- ```SimpleImputer()`` creates an imputer object.
+- ```SimpleImputer()``` creates an imputer object.
 - ```strategy``` defines how missing values should be replaced.
 - ```fit()``` learns the replacement values from the trainig data.
 - ```transform()``` replaces the missing values.
