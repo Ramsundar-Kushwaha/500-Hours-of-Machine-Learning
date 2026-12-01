@@ -160,7 +160,7 @@ Science mark for student 'C' is missing.
 - Finds the nearest neighbour of student 'C'.
 - Uses their Science marks to estimate value.
 
-For example, students 'A' and 'B' are more similar to 'C' and 'D'.
+For example, students 'A' and 'B' are more similar to 'C'.
 
 So, the estimated science marks might be ```(85 + 88) / 2 = 86.5```.
 
